@@ -37,6 +37,37 @@ boolean removeIf(Predicate<? super E> filter) | Remove os elementos que satisfaz
 Stream<E> stream() | Retorna um Stream sequencial.
 Stream<E> parallelStream() | Retorna um Stream paralelo.
 
+#### List
+
+Método | Descrição
+--     |   --
+void add(int index, E element) | Insere um elemento em uma posição específica.
+E get(int index) | Retorna o elemento da posição indicada.
+E set(int index, E element) | Substitui o elemento da posição indicada.
+E remove(int index) | Remove o elemento da posição indicada.
+int indexOf(Object o) | Retorna o índice da primeira ocorrência do objeto.
+int lastIndexOf(Object o) | Retorna o índice da última ocorrência do objeto.
+List<E> subList(int fromIndex, int toIndex) | Retorna uma parte da lista entre os índices.
+ListIterator<E> listIterator() | Retorna um ListIterator bidirecional da lista.
+ListIterator<E> listIterator(int index) | Retorna um ListIterator começando em uma posição específica.
+
+#### Queue
+
+Método | Tipo de retorno | Lança exceção? | Descrição
+-- | -- | -- | --
+add(E e) | boolean | ✅ sim | Insere um elemento na fila; lança exceção se não for possível.
+offer(E e) | boolean | ❌ não | Tenta inserir um elemento; retorna false se não conseguir.
+remove() | E | ✅ sim | Remove e retorna o primeiro elemento da fila.
+poll() | E | ❌ não | Remove e retorna o primeiro elemento, ou null se a fila estiver vazia.
+element() | E | ✅ sim | Retorna o primeiro elemento sem removê-lo.
+peek() | E | ❌ não | Retorna o primeiro elemento sem remover, ou null se a fila estiver vazia.
+
+#### Deque
+Vamos ver agora os métodos adicionados pela interface Deque, que é uma extensão da interface Queue e representa uma fila dupla, ou seja, uma estrutura onde você pode inserir e remover elementos tanto do início quanto do fim.
+
+#### Map
+Vamos agora ver os métodos adicionados pela interface Map<K, V>, que é diferente das interfaces Collection, List, Set, Queue e Deque, pois ela não herda de Collection, já que ela trabalha com pares chave-valor (key-value) em vez de elementos individuais.
+
 
 ## Sorting Data
 ## Introducing Sequenced Collections
