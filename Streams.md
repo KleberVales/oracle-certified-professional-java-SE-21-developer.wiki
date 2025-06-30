@@ -117,5 +117,16 @@ public class PrimitiveStreamExample {
 
 ```
 
+## Working with Advanced Stream Pipeline
+Concepts
+
+### Chaining Optionals
+### Collecting Results
+### Using Basic Collectors
+### Collecting into Maps
+### Grouping, Partitioning, and Mapping
+### Teeing Collectors
+### Using a Spliterator
+
 
 
