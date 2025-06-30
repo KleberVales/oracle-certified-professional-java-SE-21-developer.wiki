@@ -6,8 +6,25 @@
 2. Intermediate Operations\
   These are transformations that do not execute immediately. They build a pipeline and return a new stream. They are lazy, meaning they will only be executed when there is a terminal operation.
 
+  * filter()
+  * map()
+  * flatMap()
+  * distinct()
+  * sorted()
+  * peek()
+  * limit()
+  * skip()
+
 3. Terminal Operations
   These are the ones that execute the stream. After a terminal operation is called, the stream is consumed and cannot be reused.
+
+  * forEach()
+  * count()
+  * collect()
+  * reduce()
+  * min() / max()
+  * findFirst() / findAny()
+  * allMatch(), anyMatch(), noneMatch()
 
 ## Returning an Optional
 ## Using Streams
