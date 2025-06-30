@@ -16,19 +16,7 @@ List<String> nomes = List.of("Ana", "Bruno", "Carlos", "Amanda");
              .forEach(System.out::println);               // terminal
 
 ```
-
 ---
-
-## ✅ Características principais
-
-- **Lazy**: as operações intermediárias são avaliadas apenas quando uma operação terminal é invocada.
-- **Imutável**: não altera a fonte original dos dados.
-- **Possui pipeline**: permite encadear múltiplas operações.
-- **Pode ser sequencial ou paralela**.
-
----
-
-## 🛠 Métodos comuns
 
 ### 🔄 Operações intermediárias (retornam uma Stream)
 
@@ -59,13 +47,46 @@ List<String> nomes = List.of("Ana", "Bruno", "Carlos", "Amanda");
 
 ---
 
-## 📦 Exemplo básico
+## Return Optional
+Em Streams, algumas operações terminais podem não retornar um valor diretamente, especialmente quando o resultado pode estar ausente. Nesses casos, o Java usa a classe Optional para evitar null.
+
+### 🧠 O que é Optional?
+Optional<T> é um contêiner que pode ou não conter um valor do tipo T.
+Serve para evitar NullPointerException e tornar o código mais legível.
+
+### 🛠️ Métodos que retornam Optional nas Streams:
+
+Método | Tipo de retorno | Descrição
+-- | -- | --
+findFirst() | Optional<T> | Retorna o primeiro elemento da stream
+findAny() | Optional<T> | Retorna algum elemento da stream
+max() | Optional<T> | Retorna o maior valor, conforme um comparador
+min() | Optional<T> | Retorna o menor valor, conforme um comparador
+reduce() | Optional<T> | Combina os elementos da stream em um único valor
+
+### 💡 Exemplo: uso de findFirst()
 
 ```java
-List<String> names = List.of("Ana", "Bruno", "Carlos", "Ana");
+import java.util.List;
+import java.util.Optional;
 
-names.stream()
-     .filter(name -> name.startsWith("A"))
-     .distinct()
-     .sorted()
-     .forEach(System.out::println);
+public class OptionalComStream {
+    public static void main(String[] args) {
+        List<String> nomes = List.of("Carlos", "Ana", "Beatriz");
+
+        Optional<String> primeiro = nomes.stream()
+                                         .filter(nome -> nome.startsWith("Z"))
+                                         .findFirst();
+
+        // Verificando se existe valor
+        if (primeiro.isPresent()) {
+            System.out.println("Primeiro nome: " + primeiro.get());
+        } else {
+            System.out.println("Nenhum nome encontrado.");
+        }
+    }
+}
+
+```
+
+
