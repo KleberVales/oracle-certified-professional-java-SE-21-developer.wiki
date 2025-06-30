@@ -9,12 +9,7 @@ Aqui você encontrará resumos organizados por tópicos, com exemplos práticos 
 ## 📂 Tópicos Disponíveis
 
 - [Collections e Generics](./Collections-and-Generics)
-- [Lambdas e Functional Interfaces](./Lambdas-and-Functional-Interfaces)
-- [Manipulação de Strings](./Strings)
-- [Tratamento de Exceções](./Excecoes)
-- [Modularização (Java Modules)](./Modularizacao)
-- [APIs de Streams](./Streams)
-- [Orientação a Objetos](./Orientacao-a-Objetos)
+
 
 _(Novos tópicos serão adicionados conforme o avanço dos estudos!)_
 
