@@ -91,4 +91,31 @@ public class OptionalComStream {
 
 ## Working with Primitive Streams
 
+O Java oferece versões especializadas de Stream para tipos primitivos para evitar o custo de autoboxing/unboxing com Integer, Double, etc.
+
+Essas versões fazem parte do pacote java.util.stream:
+
+Tipo de Stream | Tipo primitivo suportado
+--           |        --
+IntStream | int
+LongStream | long
+DoubleStream | double
+
+```java
+import java.util.stream.IntStream;
+
+public class PrimitiveStreamExample {
+    public static void main(String[] args) {
+        IntStream.range(1, 5) // exclui o 5
+                 .forEach(System.out::println);
+
+        int sum = IntStream.of(1, 2, 3, 4)
+                           .sum();
+        System.out.println("Soma: " + sum);
+    }
+}
+
+```
+
+
 
