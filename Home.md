@@ -9,6 +9,7 @@ Aqui você encontrará resumos organizados por tópicos, com exemplos práticos 
 ## 📂 Tópicos Disponíveis
 
 - [Collections e Generics](./Collections-and-Generics)
+- [Streams](./Streams)
 
 
 _(Novos tópicos serão adicionados conforme o avanço dos estudos!)_
