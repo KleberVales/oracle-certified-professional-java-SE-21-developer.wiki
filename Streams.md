@@ -89,4 +89,6 @@ public class OptionalComStream {
 
 ```
 
+## Working with Primitive Streams
+
 
