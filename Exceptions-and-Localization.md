@@ -214,4 +214,25 @@ public class ZooApp {
 }
 ```
 
+### 🔍 Como o Java decide qual arquivo usar?
+
+1. Ele segue uma ordem de prioridade para encontrar o bundle mais específico possível:
+2. Idioma + País (ex: Zoo_fr_FR.properties)
+3. Somente Idioma (ex: Zoo_fr.properties)
+4. Locale Padrão - Idioma + País (ex: Zoo_en_US.properties)
+5. Locale Padrão - Somente Idioma (ex: Zoo_en.properties)
+6. Sem locale nenhum — arquivo genérico (ex: Zoo.properties)
+7. Se nada for encontrado: 💥 lança uma exceção MissingResourceException
+
+#### 🧠 Regra de Ouro (para memorizar para a prova)
+Procura primeiro o locale solicitado, depois o locale padrão
+
+* Em cada um, tenta:
+* Idioma + País
+* Só o Idioma
+* Por fim, usa o bundle genérico se houver
+
+### Selecionando valores de pacote de recursos
+Depois que o Java encontra o resource bundle mais específico com base no Locale solicitado, ele só procura as chaves dentro daquela hierarquia de arquivos — e não volta para o locale padrão, mesmo que outras traduções estejam lá.
+
 
