@@ -168,4 +168,50 @@ Locale l2 = new Locale.Builder()
 
 
 
-## Loading Properties with Resource Bundles
+## Carregando propriedades com pacotes de recursos
+
+### 🧳 O que é um Resource Bundle?
+Um Resource Bundle é um conjunto de recursos de texto (geralmente mensagens da interface) associado a um locale específico (idioma e país). Ele permite que o mesmo programa seja executado em diferentes idiomas sem alterar o código-fonte.
+
+* Arquivo .properties com pares chave=valor
+* Um arquivo por idioma/região (por exemplo: mensagens_en_US.properties, mensagens_fr_FR.properties)
+
+### 🌍 Por que usar?
+
+Suponha que seu programa mostre a mensagem:
+
+```java
+System.out.println("Welcome to the zoo!");
+```
+
+Se quiser que essa mensagem apareça em português, francês ou alemão, em vez de escrever condições no código, você externaliza a mensagem para um arquivo .properties e o Java escolhe o idioma adequado automaticamente, com base no Locale.
+
+### 🛠️ Como funciona na prática
+
+1. Criar os arquivos .properties
+mensagens_en_US.properties
+
+```java
+greeting=Welcome to the zoo!
+```
+mensagens_pt_BR.properties
+
+```java
+greeting=Bem-vindo ao zoológico!
+```
+
+2. Carregar o ResourceBundle no código Java
+
+```java
+import java.util.*;
+
+public class ZooApp {
+    public static void main(String[] args) {
+        Locale locale = new Locale("pt", "BR");
+        ResourceBundle bundle = ResourceBundle.getBundle("mensagens", locale);
+        System.out.println(bundle.getString("greeting"));
+    }
+}
+```
+
+
