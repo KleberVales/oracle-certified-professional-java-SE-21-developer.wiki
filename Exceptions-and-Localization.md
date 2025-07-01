@@ -95,5 +95,26 @@ try (BufferedReader br = new BufferedReader(new FileReader("arquivo.txt"))) {
 }
 ```
 ## Formatting Values
+
+Em Java, o gerenciamento de data e hora é feito principalmente através da API java.time, introduzida no Java 8. Ela substitui as antigas classes Date, Calendar e SimpleDateFormat, oferecendo uma abordagem mais moderna, segura e intuitiva.
+
+### 📅 Principais classes da API java.time
+
+--                |             --
+LocalDate         | Representa apenas a data (ano, mês, dia), sem hora ou fuso horário.
+LocalTime         | Representa apenas a hora (hora, minuto, segundo, nanos), sem data.
+LocalDateTime     | Combina data e hora, mas sem fuso horário.
+ZonedDateTime     | Data e hora com fuso horário.
+Instant           | Representa um ponto exato no tempo (timestamp UTC).
+DateTimeFormatter | Usado para formatar e analisar datas e horas.
+
+
+
+
+
+
+
+
+
 ## Supporting Internationalization and Localization
 ## Loading Properties with Resource Bundles
