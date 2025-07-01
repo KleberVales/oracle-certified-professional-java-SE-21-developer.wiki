@@ -100,6 +100,7 @@ Em Java, o gerenciamento de data e hora é feito principalmente através da API 
 
 ### 📅 Principais classes da API java.time
 
+Classe            |     Descrição
 --                |             --
 LocalDate         | Representa apenas a data (ano, mês, dia), sem hora ou fuso horário.
 LocalTime         | Representa apenas a hora (hora, minuto, segundo, nanos), sem data.
@@ -108,13 +109,63 @@ ZonedDateTime     | Data e hora com fuso horário.
 Instant           | Representa um ponto exato no tempo (timestamp UTC).
 DateTimeFormatter | Usado para formatar e analisar datas e horas.
 
-
-
-
-
-
-
-
-
 ## Supporting Internationalization and Localization
+
+Suporte à Internacionalização e Localização Muitas aplicações precisam funcionar em diferentes países e com diferentes idiomas. Por exemplo, considere a frase: “The zoo is holding a special event on 4/1/25 to look at animal behaviors.” Quando será o evento? Nos Estados Unidos, isso significa 1º de abril. No entanto, um leitor britânico interpretaria como 4 de janeiro. Esse leitor britânico também poderia se perguntar por que escrevemos “behaviors” em vez de “behaviours”.
+
+Se estamos criando um site ou programa que será utilizado em vários países, precisamos usar o idioma e o formato corretos.
+
+* Internacionalização (i18n) é o processo de projetar seu programa para que ele possa ser adaptado. Isso envolve colocar textos em arquivos de propriedades e garantir o uso dos formatadores de dados apropriados.
+
+* Localização (l10n) significa oferecer suporte a múltiplos locais (locales) ou regiões geográficas. Um locale pode ser pensado como uma combinação de idioma e país. A localização inclui traduzir textos para diferentes idiomas, bem como exibir datas e números no formato correto para aquele local.
+
+A classe Locale está no pacote java.util. A primeira coisa útil que podemos fazer é descobrir o locale atual do usuário. Tente rodar o seguinte código no seu computador:
+
+```java
+Locale locale = Locale.getDefault();
+System.out.println(locale);
+```
+
+Quando executamos esse código, ele imprime en_US. Isso pode ser diferente no seu caso. Essa saída padrão nos diz que o computador está usando o idioma inglês e está nos Estados Unidos.
+
+Escolhendo um Locale Como desenvolvedor, você frequentemente precisa escrever código que selecione um locale diferente do padrão. Existem três formas comuns de fazer isso:
+
+### 1️⃣ Usando constantes da classe Locale
+A classe Locale possui constantes integradas para alguns locais comuns:
+
+```java
+System.out.println(Locale.GERMAN);  // de
+System.out.println(Locale.GERMANY); // de_DE
+```
+* A primeira linha seleciona o idioma alemão, que é falado em vários países (como Áustria de_AT e Liechtenstein de_LI).
+* A segunda linha seleciona o idioma alemão e o país Alemanha (de_DE). Esses exemplos parecem semelhantes, mas não são iguais — apenas o segundo inclui o código do país.
+
+### 2️⃣ Usando o método de fábrica Locale.of()
+Você pode passar apenas o idioma ou idioma + país:
+
+```java
+System.out.println(Locale.of("fr"));       // fr
+System.out.println(Locale.of("hi", "IN")); // hi_IN
+```
+* O primeiro exemplo representa o idioma francês.
+* O segundo representa hindi na Índia.
+
+💡 Observação: Você não precisa decorar os códigos. O Java permite criar um Locale com códigos inválidos como xx_XX, mas esses locais não corresponderão a nenhum existente, e o programa não se comportará como esperado.
+
+### 3️⃣ Usando o padrão de projeto Builder (Locale.Builder)
+
+```java
+Locale l1 = new Locale.Builder()
+.setLanguage("en")
+.setRegion("US")
+.build();
+
+Locale l2 = new Locale.Builder()
+.setRegion("US")
+.setLanguage("en")
+.build();
+```
+
+
+
 ## Loading Properties with Resource Bundles
