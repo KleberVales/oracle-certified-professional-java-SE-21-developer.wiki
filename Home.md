@@ -28,7 +28,7 @@ _(Novos tópicos serão adicionados conforme o avanço dos estudos!)_
 ## ✍️ Autor
 
 Kleber Vales  
-Desenvolvedor Java | Estudante para Certificação OCP | Apaixonado por backend, microservices e arquitetura de software.
+Expertise em Java | Spring Framework | DevOps & Cloud | Métodologias Ágeis | Git & GitHub |
 
 ---
 
