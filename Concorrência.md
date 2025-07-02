@@ -27,6 +27,22 @@ Como a troca de contexto tem um custo devido à perda de tempo e à necessidade 
 #### ⚙️ 4. Executando com ExecutorService
 #### 🚀 5. Usando Callable e Future (com retorno)
 
+### Trabalhando com daemon threads
+
+- Uma daemon thread é uma thread que:
+   - Roda em segundo plano
+   - Não impede que a JVM finalize a aplicação
+   - É ideal para tarefas auxiliares, como monitoramento, limpeza, verificação de eventos etc.
+
+- 🛠️ Como criar uma Daemon Thread
+    - Você pode transformar qualquer thread em daemon antes de iniciá-la com setDaemon(true)
+
+### Gerenciando o Ciclo de Vida de uma Thread
+
+![Estados](https://github.com/user-attachments/assets/a914a691-e031-4290-8445-fd20e6949049)
+
+
+
 ## Criando uma Thread com a API de Concorrência
 ## Escrevendo código thread-safe
 ## Usando coleções simultâneas
