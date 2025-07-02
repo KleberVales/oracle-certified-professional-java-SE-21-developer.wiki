@@ -23,7 +23,205 @@ Pode declarar dependências de outros módulos\
 ## Criando e executando um programa modular
 ## Módulos múltiplos
 ## Mergulhando na Declaração do Módulo
+
+* 📦 Diretivas comuns
+
+Diretiva | Descrição
+-- | --
+requires | Indica dependência de outro módulo.
+exports | Torna um pacote visível para outros módulos.
+opens | Permite reflexão em tempo de execução.
+uses | Declara que o módulo consome um serviço.
+provides ... with | Informa que o módulo oferece uma implementação para um serviço.
+
 ## Criando um serviço
+
+* 🔍 O que é um serviço em Java?
+
+Um serviço é uma interface (ou classe abstrata) cujo comportamento é implementado por uma ou mais implementações, normalmente descobertas em tempo de execução via o Service Loader (java.util.ServiceLoader).
+
+* 📦 Estrutura do projeto modular
+```
+src/
+├── com.kleber.service/
+│   ├── module-info.java
+│   └── com/kleber/service/MyService.java
+├── com.kleber.provider/
+│   ├── module-info.java
+│   └── com/kleber/impl/MyServiceImpl.java
+└── com.kleber.consumer/
+    ├── module-info.java
+    └── com/kleber/consumer/Main.java
+```
+* 1️⃣ Estrutura geral
+
+Interface do serviço
+
+```java
+// arquivo: src/com.kleber.service/MyService.java
+package com.kleber.service;
+
+public interface MyService {
+    void execute();
+}
+```
+
+Implementação do serviço
+
+```java
+// arquivo: src/com.kleber.impl/MyServiceImpl.java
+package com.kleber.impl;
+
+import com.kleber.service.MyService;
+
+public class MyServiceImpl implements MyService {
+    public void execute() {
+        System.out.println("Serviço executado!");
+    }
+}
+
+```
+
+* 2️⃣ Arquivo module-info.java
+
+Para o módulo que consome o serviço:
+
+```java
+module com.kleber.consumer {
+    requires com.kleber.service;
+    uses com.kleber.service.MyService;
+}
+
+```
+
+Para o módulo que fornece o serviço:
+
+```java
+module com.kleber.provider {
+    requires com.kleber.service;
+    provides com.kleber.service.MyService with com.kleber.impl.MyServiceImpl;
+}
+```
+
+Para o módulo que declara a interface do serviço:
+
+```java
+module com.kleber.service {
+    exports com.kleber.service;
+}
+```
+
+* 3️⃣ Carregando o serviço com ServiceLoader
+
+```java
+package com.kleber.consumer;
+
+import com.kleber.service.MyService;
+import java.util.ServiceLoader;
+
+public class Main {
+    public static void main(String[] args) {
+        ServiceLoader<MyService> loader = ServiceLoader.load(MyService.class);
+        for (MyService service : loader) {
+            service.execute();
+        }
+    }
+}
+```
+
 ## Descobrindo Módulos
+
+A modularização em Java permite dividir aplicações em partes coesas, chamadas de módulos, com controle explícito sobre visibilidade e dependências. Para trabalhar com módulos, é fundamental saber descobrir quais estão disponíveis no sistema.
+
+* 📚 Fontes de módulos
+
+Os módulos podem vir de:
+
+1. JDK (módulos da plataforma) – Ex: java.base, java.sql, java.desktop\
+2. Bibliotecas externas modularizadas\
+3. Seus próprios módulos do projeto
+
+* 🛠️ Descobrindo módulos disponíveis
+
+1. Listando os módulos da JDK
+```bash
+java --list-modules
+```
+
+2. Investigando dependências do seu código
+```bash
+jdeps --module-path mods -s --module com.kleber.app
+```
+
+3. Visualizando dependências com jdeps
+
+Você também pode analisar um .jar modular:
+```bash
+jdeps -s --module-path mods myapp.jar
+```
+
+Ou até criar um grafo com --dot-output (caso queira usar com ferramentas como Graphviz):
+```bash
+jdeps --module-path mods --dot-output graph myapp.jar
+```
+
+
 ## Comparando Tipos de Módulos
+
+Existem três tipos principais de módulos:
+
+### 1. 📦 Named Modules (Módulos Nomeados)
+
+Os **módulos nomeados** têm as seguintes características:
+
+- Possuem obrigatoriamente um arquivo `module-info.java`
+- Devem estar presentes no **module path** (e não no classpath)
+- Controlam explicitamente:
+  - ✅ O **nome do módulo**
+  - 📦 Os **pacotes exportados** (`exports`)
+  - 🔗 As **dependências** de outros módulos (`requires`)
+
+📌 Exemplo:
+```java
+module com.kleber.zoo {
+    exports com.kleber.zoo.animals;
+    requires java.sql;
+}
+```
+
+### 2. ⚙️ Automatic Modules (Módulos Automáticos)
+
+Um módulo automático aparece no caminho do módulo, mas não contém um arquivo
+module-info.java. É simplesmente um arquivo JAR comum que é colocado no caminho do módulo e é tratado como um módulo.
+
+- ✅ Características dos Módulos Automáticos
+
+Característica | Detalhes
+-- | --
+📁 Possui module-info.java? | ❌ Não
+🧠 Reconhecido como módulo? | ✅ Sim, de forma automática
+🧾 Nome do módulo | Derivado do nome do arquivo JAR (ex: commons.lang3.jar → commons.lang3)
+📦 Pacotes exportados | ✅ Todos os pacotes são exportados automaticamente
+🔐 Encapsulamento | ❌ Nenhum (todos os pacotes são públicos)
+🧱 Pode ser required por outros? | ✅ Sim
+✅ Útil para | Usar bibliotecas legadas em projetos modulares
+
+3. 🧳 Unnamed Modules (Módulos Sem Nome)
+
+Os módulos sem nome são utilizados quando você continua executando aplicações da forma tradicional (sem modularizar), ou seja, utilizando o classpath.
+
+Um Unnamed Module representa todo o código não modularizado, ou seja, todos os arquivos .class e JARs carregados via classpath em vez de module-path.
+
+- ✅ Características dos Módulos Sem Nome
+
+Característica | Detalhes
+-- | --
+🧾 Possui module-info.java? | ❌ Não
+🧠 Reconhecido como módulo? | ✅ Sim, mas como módulo sem nome
+🧾 Nome do módulo | Não possui nome
+📦 Pacotes exportados | ✅ Exporta todos os pacotes automaticamente
+🔐 Encapsulamento | ❌ Nenhum
+📌 Acesso a outros módulos | ✅ Pode acessar qualquer módulo nomeado
+🔄 Pode ser acessado por nomeados? | ❌ Não pode ser referenciado por módulos nomeados
+
 ## Migrando um aplicativo
