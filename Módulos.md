@@ -206,22 +206,59 @@ Característica | Detalhes
 🧱 Pode ser required por outros? | ✅ Sim
 ✅ Útil para | Usar bibliotecas legadas em projetos modulares
 
-3. 🧳 Unnamed Modules (Módulos Sem Nome)
+### 3. 🧳 Unnamed Modules (Módulos Sem Nome)
 
-Os módulos sem nome são utilizados quando você continua executando aplicações da forma tradicional (sem modularizar), ou seja, utilizando o classpath.
+Os **módulos sem nome** são utilizados quando você continua executando aplicações da forma tradicional (**sem modularizar**), ou seja, utilizando o **classpath**.
 
-Um Unnamed Module representa todo o código não modularizado, ou seja, todos os arquivos .class e JARs carregados via classpath em vez de module-path.
+Um **Unnamed Module** representa todo o **código não modularizado**, ou seja, todos os arquivos `.class` e `.jar` carregados via **classpath** em vez de `module-path`.
 
-- ✅ Características dos Módulos Sem Nome
+---
 
-Característica | Detalhes
--- | --
-🧾 Possui module-info.java? | ❌ Não
-🧠 Reconhecido como módulo? | ✅ Sim, mas como módulo sem nome
-🧾 Nome do módulo | Não possui nome
-📦 Pacotes exportados | ✅ Exporta todos os pacotes automaticamente
-🔐 Encapsulamento | ❌ Nenhum
-📌 Acesso a outros módulos | ✅ Pode acessar qualquer módulo nomeado
-🔄 Pode ser acessado por nomeados? | ❌ Não pode ser referenciado por módulos nomeados
+#### ✅ Características dos Módulos Sem Nome
+
+| Característica                         | Detalhes                                                           |
+|----------------------------------------|--------------------------------------------------------------------|
+| 🧾 Possui `module-info.java`?          | ❌ Não                                                              |
+| 🧠 Reconhecido como módulo?            | ✅ Sim, mas como **módulo sem nome**                               |
+| 🧾 Nome do módulo                      | ❌ Não possui nome                                                 |
+| 📦 Pacotes exportados                 | ✅ Exporta **todos os pacotes** automaticamente (visíveis entre eles) |
+| 🔐 Encapsulamento                      | ❌ Nenhum                                                          |
+| 📌 Acesso a outros módulos             | ✅ Pode acessar **qualquer módulo nomeado ou automático**          |
+| 🔄 Pode ser acessado por módulos nomeados? | ❌ **Não pode ser referenciado** por módulos nomeados         |
+
+---
 
 ## Migrando um aplicativo
+
+Nem todas as aplicações foram criadas com o Java Platform Module System (JPMS), especialmente as mais antigas. Muita gente ainda usa classpath tradicional. Mas se você quiser modernizar e modularizar, existem duas estratégias principais para fazer a transição.
+
+### 🔁 Estratégias de Migração
+
+#### 🔽 1. Migração Bottom-Up (de baixo para cima)
+
+Quando usar: Você tem controle total dos JARs e bibliotecas (ou quase todos).
+
+Passos:
+
+1. Identifique o módulo mais baixo da hierarquia (sem dependências).
+2. Adicione o module-info.java, exponha os pacotes com exports e adicione requires se necessário.
+3. Mova esse JAR do classpath para o module path.
+4. Os projetos que ainda não foram migrados ficam no classpath como unnamed modules.
+5. Repita até o topo.
+- Situação durante a migração:
+  - Módulos nomeados embaixo (no module path)
+  - Módulos sem nome (ainda não migrados) no classpath
+
+#### 🔼 2. Migração Top-Down (de cima para baixo)
+
+Quando usar: Você não tem controle sobre alguns JARs de bibliotecas ou outros times ainda não migraram.
+
+Passos:
+1. Coloque todos os JARs no module path, inclusive os que não têm module-info.java (se tornam automatic modules).
+2. Comece migrando o módulo do topo (sua aplicação).
+3. Crie o module-info.java e use requires com o nome automático dos outros módulos.
+4. Vá descendo na hierarquia.
+5. Situação durante a migração:
+
+- Módulo do topo já é nomeado
+- Dependências são módulos automáticos no module path
