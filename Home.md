@@ -8,7 +8,7 @@ Aqui você encontrará resumos organizados por tópicos, com exemplos práticos 
 
 ## 📂 Tópicos Disponíveis
 
-- [Collections e Generics](./Collections-and-Generics)
+- [Coleções e Genéricos](./Collections-and-Generics)
 - [Streams](./Streams)
 
 
