@@ -13,6 +13,7 @@ Aqui você encontrará resumos organizados por tópicos, com exemplos práticos 
 - [Exceções e Localização](./Exceções-e-Localização)
 - [Módulos](./Módulos)
 - [Concorrência](./Concorrência)
+- [Entrada e Saída de Dados](./Entrada-e-Saída-de-Dados)
 
 
 _(Novos tópicos serão adicionados conforme o avanço dos estudos!)_
