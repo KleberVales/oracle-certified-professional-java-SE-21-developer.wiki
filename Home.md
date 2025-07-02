@@ -8,8 +8,10 @@ Aqui você encontrará resumos organizados por tópicos, com exemplos práticos 
 
 ## 📂 Tópicos Disponíveis
 
-- [Coleções e Genéricos](./Collections-and-Generics)
+- [Coleções e Genéricos](./Coleções-e-Genéricos)
 - [Streams](./Streams)
+- [Exceções e Localização](./Exceções-e-Localização)
+- [Módulos](./Módulos)
 
 
 _(Novos tópicos serão adicionados conforme o avanço dos estudos!)_
