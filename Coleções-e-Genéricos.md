@@ -1,4 +1,4 @@
-# Chapter 9: Collections and Generics
+# Chapter 9: Coleções e Genéricos
 
 ## Collection APIs
 
