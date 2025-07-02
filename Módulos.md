@@ -22,3 +22,8 @@ Pode declarar dependências de outros módulos\
 
 ## Criando e executando um programa modular
 ## Módulos múltiplos
+## Mergulhando na Declaração do Módulo
+## Criando um serviço
+## Descobrindo Módulos
+## Comparando Tipos de Módulos
+## Migrando um aplicativo
