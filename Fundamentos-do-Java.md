@@ -50,9 +50,41 @@ static NomeDaClasse var = new NomeDaClasse(); Nesse caso, o objeto pertence à c
 ## Variáveis
 
 ### Local
+Funciona dentro do bloco em que foi declarada, no final do "}" a variável morre.
+
 ### De parametro
-### De referência
+Igual a variável local, porem é declarada no parametro.
+
+### De instância
+Pertence ao objeto
+
 ### Estatica
 
 ## Escopo de variáveis
+
+### 📚 Tipos de escopo em Java
+Tipo de Variável | Onde é declarada | Escopo válido
+-- | -- | --
+🔹 Local | Dentro de métodos ou blocos {} | Apenas naquele bloco de código
+🔹 De parâmetro | Nos parênteses de métodos/constructores | Dentro do corpo do método
+🔹 De instância | Dentro da classe, fora dos métodos (sem static) | Acessível por objetos da classe
+🔹 De classe (estática) | Dentro da classe, com static | Acessível por toda a classe (sem instância)
+
+### 🛑 Regras Importantes
+* Variáveis locais devem ser inicializadas antes do uso.
+* Variáveis de bloco morrem ao final do bloco {}.
+* Não é possível declarar duas variáveis com o mesmo nome no mesmo escopo.
+
+Variáveis de instância e classe podem ter o mesmo nome de variáveis locais; o uso de this e NomeDaClasse.variavel ajuda a evitar ambiguidade.
+
 ## Destruindo o objeto
+
+### Como o objeto é “elegível para destruição”?
+
+- Um objeto é considerado elegível para GC quando:
+  - Nenhuma variável mais aponta pra ele, ou
+  - Você reatribui a referência para outro objeto
+
+- O Garbage Collector vai destruir “quando quiser”
+  - Você não escolhe quando o GC vai agir
+  - Pode solicitar com System.gc(), mas não há garantia de execução imediata
