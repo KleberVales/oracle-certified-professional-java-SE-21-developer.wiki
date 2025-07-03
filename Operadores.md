@@ -1,5 +1,5 @@
 ## O que são os operadores
-Operadores trabalham junto com operandos para produzir resultados. Os operandos pedem ser valores, literais ou variaveis. 
+Operadores atuam juntamente com operandos para produzir resultados. Os operandos podem ser valores, literais ou variáveis. 
 
 ### Tipos de operadores
 
