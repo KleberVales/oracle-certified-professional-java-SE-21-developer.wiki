@@ -88,6 +88,19 @@ Operam sobre um único operando
 | >>> | Deslocamento à direita com zero-fill | Igual ao anterior, mas sempre insere 0 | x >>> 1 | depende
 
 ## Atribuindo Valores
+
+### 🔁 2. Operadores de Atribuição
+Atribuem (ou atualizam) valores em variáveis:
+
+| Operador | Equivalente a | Exemplo | Resultado
+| -- | -- | -- | --
+| = | Atribuição | x = 5 | x = 5
+| += | Soma e atribui | x += 3 | x = x + 3
+| -= | Subtrai e atribui | x -= 2 | x = x - 2
+| *= | Multiplica | x *= 4 | x = x * 4
+| /= | Divide e atribui | x /= 2 | x = x / 2
+| %= | Módulo e atribui | x %= 3 | x = x % 3
+
 ## Comparando Valores
 
 ### 🔄 Comparando tipos primitivos vs objetos
