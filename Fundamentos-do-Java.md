@@ -28,9 +28,31 @@ O arquivo .java possui palavras reservadas como por exemplo: public class, stati
 
 O java possui alguns métodos especiais, como por exemplo, o método main e o método construtor. 
 
+```java
+public static void main(String[] args) {}
+```
+
 ## Package e Imports
-## Criando um objeto
+
+## ✅ Criando um Objeto
+
+### Variável de instância 
+NomeDaClasse var = new NomeDaClasse(); Nesse caso, o objeto é uma instância da classe, pertencente a um objeto específico.
+
+### Variável estática 
+static NomeDaClasse var = new NomeDaClasse(); Nesse caso, o objeto pertence à classe e é compartilhado por todas as instâncias.
+
 ## Tipos de dados
-## Variaveis
+
+### tipos primitivos
+### tipos de referência
+
+## Variáveis
+
+### Local
+### De parametro
+### De referência
+### Estatica
+
 ## Escopo de variáveis
 ## Destruindo o objeto
