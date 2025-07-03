@@ -59,6 +59,7 @@ Igual a variável local, porem é declarada no parametro.
 Pertence ao objeto
 
 ### Estatica
+Pertence a classe
 
 ## Escopo de variáveis
 
