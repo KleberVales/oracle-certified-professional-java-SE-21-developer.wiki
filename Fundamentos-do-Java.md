@@ -44,8 +44,8 @@ static NomeDaClasse var = new NomeDaClasse(); Nesse caso, o objeto pertence à c
 
 ## Tipos de dados
 
-### tipos primitivos
-### tipos de referência
+### 🔢 Tipos Primitivos (8 no total)
+### 📦 Tipos Referenciados (ou Objetos)
 
 ## Variáveis
 
