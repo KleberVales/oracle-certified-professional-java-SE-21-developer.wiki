@@ -8,6 +8,7 @@ Aqui você encontrará resumos organizados por tópicos, com exemplos práticos 
 
 ## 📂 Tópicos Disponíveis
 
+- [Fundamentos do Java](./Fundamentos-do-Java)
 - [Coleções e Genéricos](./Coleções-e-Genéricos)
 - [Streams](./Streams)
 - [Exceções e Localização](./Exceções-e-Localização)
