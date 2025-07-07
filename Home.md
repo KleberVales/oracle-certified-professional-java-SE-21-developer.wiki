@@ -9,6 +9,13 @@ Aqui você encontrará resumos organizados por tópicos, com exemplos práticos 
 ## 📂 Tópicos Disponíveis
 
 - [Fundamentos do Java](./Fundamentos-do-Java)
+- [Operadores](./Operadores)
+- [Estrutura de decisão](./Estrutura-de-decisão)
+- [APIs básicas](./APIs-básicas)
+- [Métodos](./)
+- [Modelagem de Classe](./)
+- [Além das Classes](./)
+- [Lambda e Interface funcional](./)
 - [Coleções e Genéricos](./Coleções-e-Genéricos)
 - [Streams](./Streams)
 - [Exceções e Localização](./Exceções-e-Localização)
