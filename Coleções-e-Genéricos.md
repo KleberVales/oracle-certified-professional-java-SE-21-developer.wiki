@@ -88,5 +88,45 @@ Ambas usam:
 * A ordem natural (Comparable)
 * Ou uma ordem personalizada (Comparator passado no construtor)
 
-## Introducing Sequenced Collections
+## Sequenced Collections
+A partir do Java 21, foram introduzidas três novas interfaces na API de Collections:
+
+* SequencedCollection
+* SequencedSet
+* SequencedMap
+
+Essas interfaces fazem parte da iniciativa de melhorar o controle da ordem dos elementos dentro das coleções.
+
+### 📌 O que são Sequenced Collections?
+Uma coleção sequenciada é aquela onde a ordem de encontro (encounter order) dos elementos está bem definida e pode ser reproduzida de forma consistente.
+
+Isso quer dizer:
+
+✅ É possível iterar sobre os elementos sempre na mesma ordem.
+🚫 Não significa que os elementos precisam estar ordenados (como em TreeSet), apenas que a ordem de inserção ou processamento é preservada.
+
+🧱 Interfaces
+Interface | Descrição
+-- | --
+SequencedCollection | Interface base para listas com ordem definida. Estende Collection.
+SequencedSet | Estende Set e SequencedCollection. Garante unicidade e ordem.
+SequencedMap | Estende Map. Permite iteração ordenada das entradas (chave → valor).
+
 ## Working with Generics
+Generics permitem que você escreva código reutilizável e seguro em tempo de compilação, usando tipos como parâmetros. Isso evita ClassCastException e elimina a necessidade de castings manuais.
+
+### 🧱 Criando uma classe genérica
+
+```java
+public class Caixa<T> {
+    private T valor;
+
+    public void setValor(T valor) {
+        this.valor = valor;
+    }
+
+    public T getValor() {
+        return valor;
+    }
+}
+```
