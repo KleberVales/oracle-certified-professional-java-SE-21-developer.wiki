@@ -69,6 +69,6 @@ Vamos ver agora os métodos adicionados pela interface Deque, que é uma extens�
 Vamos agora ver os métodos adicionados pela interface Map<K, V>, que é diferente das interfaces Collection, List, Set, Queue e Deque, pois ela não herda de Collection, já que ela trabalha com pares chave-valor (key-value) em vez de elementos individuais.
 
 
-## Sorting Data
+## Ordenação de dados
 ## Introducing Sequenced Collections
 ## Working with Generics
