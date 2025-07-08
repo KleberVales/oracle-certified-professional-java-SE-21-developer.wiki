@@ -70,5 +70,23 @@ Vamos agora ver os métodos adicionados pela interface Map<K, V>, que é diferen
 
 
 ## Ordenação de dados
+Java oferece duas formas principais de ordenar objetos:
+
+Interface | Para quê serve? | Quem define a ordem?
+-- | -- | --
+Comparable<T> | Ordem natural | O próprio objeto define como se compara com outro
+Comparator<T> | Ordem personalizada | Um objeto externo define como dois objetos são comparados
+
+### 🌳 TreeSet e TreeMap
+Essas estruturas mantêm os elementos ordenados automaticamente:
+
+* TreeSet: armazena elementos únicos em ordem
+* TreeMap: armazena pares chave-valor com as chaves ordenadas
+
+Ambas usam:
+
+* A ordem natural (Comparable)
+* Ou uma ordem personalizada (Comparator passado no construtor)
+
 ## Introducing Sequenced Collections
 ## Working with Generics
