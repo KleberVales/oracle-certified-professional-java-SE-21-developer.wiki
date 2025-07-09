@@ -94,20 +94,85 @@ try (BufferedReader br = new BufferedReader(new FileReader("arquivo.txt"))) {
     e.printStackTrace();
 }
 ```
-## Formatting Values
+## Formatação de dados para exibição
 
-Em Java, o gerenciamento de data e hora é feito principalmente através da API java.time, introduzida no Java 8. Ela substitui as antigas classes Date, Calendar e SimpleDateFormat, oferecendo uma abordagem mais moderna, segura e intuitiva.
+### Formatando números
 
-### 📅 Principais classes da API java.time
+NumberFormat é uma classe abstrata usada para a formatação de números. Ela é estendida por duas classes concretas: DecimalFormat e CompactNumberFormat.
 
-Classe            |     Descrição
---                |             --
-LocalDate         | Representa apenas a data (ano, mês, dia), sem hora ou fuso horário.
-LocalTime         | Representa apenas a hora (hora, minuto, segundo, nanos), sem data.
-LocalDateTime     | Combina data e hora, mas sem fuso horário.
-ZonedDateTime     | Data e hora com fuso horário.
-Instant           | Representa um ponto exato no tempo (timestamp UTC).
-DateTimeFormatter | Usado para formatar e analisar datas e horas.
+* NumberFormat: possui dois métodos comumente usados.
+
+```java
+public final String format(double number)  
+public final String format(long number)
+```
+* DecimalFormat: 
+
+| Símbolo | Significado | Exemplo
+| -- | -- | --
+| # | Omitir a posição se não houver dígito | $2.2
+| 0 | Preencher com zero se não houver dígito | $002.20
+
+* CompactNumberFormat: Essa classe permite formatar números grandes de forma compacta, como:
+
+  - 1000 → "1K" (estilo curto)
+  - 1000 → "1 mil" (estilo longo)
+
+### Formatando datas e horas
+
+O Java fornece uma classe chamada DateTimeFormatter para exibir formatos padrão.
+
+```java
+LocalDate date = LocalDate.of(2025, Month.OCTOBER, 20);
+LocalTime time = LocalTime.of(11, 12, 34);
+LocalDateTime dt = LocalDateTime.of(date, time);
+
+System.out.println(date.format(DateTimeFormatter.ISO_LOCAL_DATE));
+System.out.println(time.format(DateTimeFormatter.ISO_LOCAL_TIME));
+System.out.println(dt.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
+```
+#### Personalizando o Formato de Data/Hora
+
+O DateTimeFormatter permite criar um formato personalizado usando uma String de padrão de formatação.
+
+```java
+
+var f = DateTimeFormatter.ofPattern("MMMM dd, yyyy 'at' hh:mm");
+System.out.println(dt.format(f)); // October 20, 2025 at 11:12
+
+```
+
+#### Símbolos comuns de data/hora
+
+| Símbolo | Significado | Exemplos
+| -- | -- | --
+| y | Ano | 25, 2025
+| M | Mês | 1, 01, Jan, January
+| d | Dia do mês | 5, 05
+| H | Hora no formato 24h | 15
+| h | Hora no formato 12h | 9, 09
+| m | Minuto | 45
+| s | Segundo | 52
+| a | Período (a.m./p.m.) | AM, PM
+| z | Nome do fuso horário | Eastern Standard Time, EST
+| Z | Deslocamento do fuso horário | -0400
+
+#### Símbolos Suportados para Tipos de Data/Hora
+
+A tabela abaixo mostra quais símbolos de formatação são compatíveis com cada tipo da API de data/hora do Java:
+
+| Símbolo | LocalDate | LocalTime | LocalDateTime | ZonedDateTime
+| -- | -- | -- | -- | --
+| y (Ano) | ✅ |   | ✅ | ✅
+| M (Mês) | ✅ |   | ✅ | ✅
+| d (Dia) | ✅ |   | ✅ | ✅
+| h (Hora 12h) |   | ✅ | ✅ | ✅
+| m (Minuto) |   | ✅ | ✅ | ✅
+| s (Segundo) |   | ✅ | ✅ | ✅
+| a (AM/PM) |   | ✅ | ✅ | ✅
+| z (Nome do Fuso Horário) |   |   |   | ✅
+| Z (Deslocamento do Fuso Horário) |   |   |   | ✅
+
 
 ## Supporting Internationalization and Localization
 
