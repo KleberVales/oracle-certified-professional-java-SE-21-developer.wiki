@@ -236,9 +236,29 @@ LocalDate data = LocalDate.of(2025, 10, 20);
             .withLocale(new Locale("pt", "BR"));
 ```
 
-### 💰 Como formatar números e moedas com Locale
+### Formatar números e moedas
 
 A classe Locale não formata diretamente, mas ela é usada em conjunto com outras classes como NumberFormat e Currency para adaptar a formatação de números e moedas ao idioma e país desejado.
+
+#### 🛠️ Usando NumberFormat.getCurrencyInstance(Locale)
+
+```java
+Locale brasil = new Locale("pt", "BR");
+NumberFormat formatoMoeda = NumberFormat.getCurrencyInstance(brasil);
+
+double valor = 1234.56;
+System.out.println(formatoMoeda.format(valor)); // R$ 1.234,56
+
+```
+
+#### 🔢 Formatando números genéricos
+```java
+Locale alemanha = Locale.GERMANY;
+NumberFormat formatoNumero = NumberFormat.getNumberInstance(alemanha);
+
+double numero = 1234567.89;
+System.out.println(formatoNumero.format(numero)); // 1.234.567,89
+```
 
 ## Carregando propriedades com pacotes de recursos
 
