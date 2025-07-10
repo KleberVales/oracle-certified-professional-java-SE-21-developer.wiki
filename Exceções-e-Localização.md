@@ -262,69 +262,12 @@ System.out.println(formatoNumero.format(numero)); // 1.234.567,89
 
 ## Carregando propriedades com pacotes de recursos
 
-### 🧳 O que é um Resource Bundle?
-Um Resource Bundle é um conjunto de recursos de texto (geralmente mensagens da interface) associado a um locale específico (idioma e país). Ele permite que o mesmo programa seja executado em diferentes idiomas sem alterar o código-fonte.
+Até agora, mantivemos todas as strings de texto exibidas aos usuários como parte do programa, dentro das classes que as utilizam. A localização exige que essas strings sejam externalizadas para outro lugar.
 
-* Arquivo .properties com pares chave=valor
-* Um arquivo por idioma/região (por exemplo: mensagens_en_US.properties, mensagens_fr_FR.properties)
+Um resource bundle (pacote de recursos) contém os objetos específicos de uma localidade que serão usados por um programa. Ele funciona como um mapa de chave/valor. O resource bundle é normalmente armazenado em um arquivo .properties, que é um arquivo de texto com pares chave/valor em um formato específico.
 
-### 🌍 Por que usar?
+### Exemplo prático:
 
-Suponha que seu programa mostre a mensagem:
-
-```java
-System.out.println("Welcome to the zoo!");
-```
-
-Se quiser que essa mensagem apareça em português, francês ou alemão, em vez de escrever condições no código, você externaliza a mensagem para um arquivo .properties e o Java escolhe o idioma adequado automaticamente, com base no Locale.
-
-### 🛠️ Como funciona na prática
-
-1. Criar os arquivos .properties
-mensagens_en_US.properties
-
-```java
-greeting=Welcome to the zoo!
-```
-mensagens_pt_BR.properties
-
-```java
-greeting=Bem-vindo ao zoológico!
-```
-
-2. Carregar o ResourceBundle no código Java
-
-```java
-import java.util.*;
-
-public class ZooApp {
-    public static void main(String[] args) {
-        Locale locale = new Locale("pt", "BR");
-        ResourceBundle bundle = ResourceBundle.getBundle("mensagens", locale);
-        System.out.println(bundle.getString("greeting"));
-    }
-}
-```
-
-### 🔍 Como o Java decide qual arquivo usar?
-
-1. Ele segue uma ordem de prioridade para encontrar o bundle mais específico possível:
-2. Idioma + País (ex: Zoo_fr_FR.properties)
-3. Somente Idioma (ex: Zoo_fr.properties)
-4. Locale Padrão - Idioma + País (ex: Zoo_en_US.properties)
-5. Locale Padrão - Somente Idioma (ex: Zoo_en.properties)
-6. Sem locale nenhum — arquivo genérico (ex: Zoo.properties)
-7. Se nada for encontrado: 💥 lança uma exceção MissingResourceException
-
-#### 🧠 Regra de Ouro (para memorizar para a prova)
-Procura primeiro o locale solicitado, depois o locale padrão
-
-* Em cada um, tenta:
-* Idioma + País
-* Só o Idioma
-* Por fim, usa o bundle genérico se houver
-
-### Selecionando valores de pacote de recursos
-Depois que o Java encontra o resource bundle mais específico com base no Locale solicitado, ele só procura as chaves dentro daquela hierarquia de arquivos — e não volta para o locale padrão, mesmo que outras traduções estejam lá.
+#### Criando um Resource Bundle
 
 
