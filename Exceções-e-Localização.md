@@ -174,64 +174,71 @@ A tabela abaixo mostra quais símbolos de formatação são compatíveis com cad
 | Z (Deslocamento do Fuso Horário) |   |   |   | ✅
 
 
-## Supporting Internationalization and Localization
+## Suporte à Internacionalização e Localização
 
-Suporte à Internacionalização e Localização Muitas aplicações precisam funcionar em diferentes países e com diferentes idiomas. Por exemplo, considere a frase: “The zoo is holding a special event on 4/1/25 to look at animal behaviors.” Quando será o evento? Nos Estados Unidos, isso significa 1º de abril. No entanto, um leitor britânico interpretaria como 4 de janeiro. Esse leitor britânico também poderia se perguntar por que escrevemos “behaviors” em vez de “behaviours”.
+localization utiliza a classe Locale, enquanto internationalization é o processo de preparação do sistema para suportar múltiplos idiomas e formatos — ou seja, elas são complementares, mas não a mesma coisa.
 
-Se estamos criando um site ou programa que será utilizado em vários países, precisamos usar o idioma e o formato corretos.
+A classe Locale que está no pacote java.util é usada para selecionar idioma e país, adaptar a formatação de datas e formatar números e moedas.
 
-* Internacionalização (i18n) é o processo de projetar seu programa para que ele possa ser adaptado. Isso envolve colocar textos em arquivos de propriedades e garantir o uso dos formatadores de dados apropriados.
-
-* Localização (l10n) significa oferecer suporte a múltiplos locais (locales) ou regiões geográficas. Um locale pode ser pensado como uma combinação de idioma e país. A localização inclui traduzir textos para diferentes idiomas, bem como exibir datas e números no formato correto para aquele local.
-
-A classe Locale está no pacote java.util. A primeira coisa útil que podemos fazer é descobrir o locale atual do usuário. Tente rodar o seguinte código no seu computador:
-
+### 🌐 Como selecionar idioma e país com Locale
+#### ✅ Usando Locale.of(language)
 ```java
-Locale locale = Locale.getDefault();
-System.out.println(locale);
+Locale idioma = Locale.of("pt");
+System.out.println(idioma); // pt
 ```
 
-Quando executamos esse código, ele imprime en_US. Isso pode ser diferente no seu caso. Essa saída padrão nos diz que o computador está usando o idioma inglês e está nos Estados Unidos.
-
-Escolhendo um Locale Como desenvolvedor, você frequentemente precisa escrever código que selecione um locale diferente do padrão. Existem três formas comuns de fazer isso:
-
-### 1️⃣ Usando constantes da classe Locale
-A classe Locale possui constantes integradas para alguns locais comuns:
-
+#### ✅ Usando Locale.of(language, country)
 ```java
-System.out.println(Locale.GERMAN);  // de
-System.out.println(Locale.GERMANY); // de_DE
-```
-* A primeira linha seleciona o idioma alemão, que é falado em vários países (como Áustria de_AT e Liechtenstein de_LI).
-* A segunda linha seleciona o idioma alemão e o país Alemanha (de_DE). Esses exemplos parecem semelhantes, mas não são iguais — apenas o segundo inclui o código do país.
-
-### 2️⃣ Usando o método de fábrica Locale.of()
-Você pode passar apenas o idioma ou idioma + país:
-
-```java
-System.out.println(Locale.of("fr"));       // fr
-System.out.println(Locale.of("hi", "IN")); // hi_IN
-```
-* O primeiro exemplo representa o idioma francês.
-* O segundo representa hindi na Índia.
-
-💡 Observação: Você não precisa decorar os códigos. O Java permite criar um Locale com códigos inválidos como xx_XX, mas esses locais não corresponderão a nenhum existente, e o programa não se comportará como esperado.
-
-### 3️⃣ Usando o padrão de projeto Builder (Locale.Builder)
-
-```java
-Locale l1 = new Locale.Builder()
-.setLanguage("en")
-.setRegion("US")
-.build();
-
-Locale l2 = new Locale.Builder()
-.setRegion("US")
-.setLanguage("en")
-.build();
+Locale brasil = Locale.of("pt", "BR");
+System.out.println(brasil); // pt_BR
 ```
 
+#### 🛠️ Outras formas válidas
+- 🔸 Usando constantes prontas
+```java
+Locale.US         // en_US
+Locale.FRANCE     // fr_FR
+Locale.JAPAN      // ja_JP
+```
 
+- 🔸 Usando o Locale.Builder (mais flexível)
+```java
+Locale locale = new Locale.Builder()
+    .setLanguage("es")
+    .setRegion("CO")
+    .build(); // es_CO
+```
+
+#### ⚠️ Regras de formatação
+
+| Parte | Regra | Exemplo
+| -- | -- | --
+| Idioma | Sempre em minúsculas | pt, en, fr
+| País | Sempre em maiúsculas | BR, US, FR
+| Separador | Usado sublinhado _ | pt_BR, en_US
+
+### Adaptar a formatação de datas
+
+A classe Locale nao formata diretamente, mas é usada em conjunto com a classe DateTimeFormatter que possui métodos como:
+
+- ofLocalizedDate(FormatStyle style)
+- ofLocalizedTime(FormatStyle style)
+- ofLocalizedDateTime(FormatStyle dateStyle, FormatStyle timeStyle)
+
+Esses métodos criam formatadores baseados no estilo (FULL, LONG, MEDIUM, SHORT) e na localidade (Locale) que você definir.
+Depois, você aplica o Locale com .withLocale(...) para adaptar o idioma e o formato cultural.
+
+```java
+LocalDate data = LocalDate.of(2025, 10, 20);
+
+        DateTimeFormatter formatoBR = DateTimeFormatter
+            .ofLocalizedDate(FormatStyle.FULL)
+            .withLocale(new Locale("pt", "BR"));
+```
+
+### 💰 Como formatar números e moedas com Locale
+
+A classe Locale não formata diretamente, mas ela é usada em conjunto com outras classes como NumberFormat e Currency para adaptar a formatação de números e moedas ao idioma e país desejado.
 
 ## Carregando propriedades com pacotes de recursos
 
