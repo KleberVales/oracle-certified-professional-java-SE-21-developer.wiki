@@ -270,4 +270,128 @@ Um resource bundle (pacote de recursos) contém os objetos específicos de uma l
 
 #### Criando um Resource Bundle
 
+1. Criando dois arquivos .properties
 
+- Zoo_en.properties
+```properties
+hello=Hello
+open=The zoo is open
+```
+
+- Zoo_fr.properties
+```properties
+hello=Bonjour
+open=Le zoo est ouvert
+```
+
+Esses arquivos representam os textos localizados (traduzidos) para cada idioma, com base no idioma e país.
+
+2. Criar um método Java que utiliza os arquivos de ResourceBundle com Locale:
+
+```java
+public static void printWelcomeMessage(Locale locale) {
+    var rb = ResourceBundle.getBundle("Zoo", locale);
+    System.out.println(rb.getString("hello") + ", " + rb.getString("open"));
+}
+```
+
+3. Criar o método main() para testar com os locais en-US e fr-FR:
+
+```java
+public static void main(String[] args) {
+    var us = Locale.of("en", "US");
+    var france = Locale.of("fr", "FR");
+    printWelcomeMessage(us);     // Saída esperada: Hello, The zoo is open
+    printWelcomeMessage(france); // Saída esperada: Bonjour, Le zoo est ouvert
+}
+```
+
+#### Escolhendo um Resource Bundle
+
+🔸 1. Entendimento da lógica de fallback do Java
+
+Quando você chama:
+
+```java
+ResourceBundle.getBundle("Zoo", Locale.of("fr", "FR"));
+```
+
+O Java vai procurar os arquivos nesta ordem:
+
+| Ordem | Arquivo procurado | Motivo
+| -- | -- | --
+| 1 | Zoo_fr_FR.properties | Idioma + país solicitado
+| 2 | Zoo_fr.properties | Idioma solicitado, sem país
+| 3 | Zoo_en_US.properties | Idioma + país padrão (default locale)
+| 4 | Zoo_en.properties | Idioma padrão, sem país
+| 5 | Zoo.properties | Arquivo genérico sem locale
+| 6 | Lança MissingResourceException | Se nenhum dos anteriores for encontrado
+
+Isso explica por que o nome dos arquivos é importante e como você pode ter um comportamento padrão caso não haja uma tradução específica.
+
+#### Selecionando valores do Resource Bundle
+
+Um complemento ao tópico anterior. Uma vez que o bundle base já foi escolhido, como as chaves sao selecionadas dentro da hierarquia dos arquivos.
+
+🔹 1. Hierarquia de busca por chave (key)
+
+Uma vez que o Java escolhe o resource bundle base (ex: Zoo_en_CA.properties), ele só busca as chaves nessa hierarquia:
+
+```java
+Zoo_en_CA.properties → Zoo_en.properties → Zoo.properties
+```
+
+Ele não busca na hierarquia da default locale (en_US, por exemplo), a menos que nenhum bundle da localidade solicitada exista.
+
+🔸 Exemplo prático:
+
+Se você solicita o bundle com:
+
+```java
+Locale.of("en", "CA")
+```
+
+E os arquivos são:
+
+- Zoo_en_CA.properties (encontrado — torna-se o base)
+- Zoo_en.properties
+- Zoo.properties
+- Zoo_en_US.properties (ignorado)
+
+Se uma chave não for encontrada em en_CA, ele sobe até en, e depois até o genérico Zoo.properties, mas nunca vai buscar no bundle do locale padrão (en_US).
+
+#### Formatando mensagens
+
+Alem da classe ResourceBundle é possivel usar a classe MessageFormat para personalizar strings obtidas de arquivos .properties substituindo marcadores como {0}, {1} etc., por valores em tempo de execução.
+
+1. Marcadores dinâmicos em strings
+- Dentro de um arquivo de ResourceBundle, você pode usar placeholders como:
+
+```properties
+helloGreeting=Hello, {0} and {1}
+```
+2. Uso da classe MessageFormat
+- O MessageFormat é responsável por substituir os {0}, {1}, etc., por valores reais:
+
+```java
+String greeting = rb.getString("helloGreeting");
+System.out.print(MessageFormat.format(greeting, "Tammy", "Henry"));
+```
+
+#### Usando a classe Properties
+
+Ao trabalhar com a classe ResourceBundle, você também pode encontrar
+a classe Properties. Ela funciona como a classe HashMap , exceto que usa
+valores String para as chaves e valores. Vamos criar uma e definir alguns
+valores.
+
+```java
+import java.util.Properties;
+public class ZooOptions {
+public static void main(String[] args) {
+var props = new Properties();
+props.setProperty("name", "Our zoo");
+props.setProperty("open", "10am");
+}
+}
+```
