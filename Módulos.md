@@ -76,6 +76,140 @@ jar -cvf mods/zoo.animal.feeding.jar -C feeding .
 java -p mods -m zoo.animal.feeding/zoo.animal.feeding.Task
 ```
 ## Módulos múltiplos
+
+Adicionando módulos ao nosso programa modular. O módulo zoo.animal.feeding vai ser a base para os outros módulos
+Ele vai fornecer funcionalidades (como a classe Task).
+
+Os outros módulos serão:
+- zoo.animal.care
+- zoo.animal.talks
+- zoo.staff
+
+### Passo a passo para incluir os outros módulos
+
+Para que um módulo possa usar o código dentro de zoo.animal.feeding, ele precisa fazer duas coisas:
+
+1. O módulo zoo.animal.feeding precisa exportar o pacote:
+
+```java
+// feeding/module-info.java
+module zoo.animal.feeding {
+    exports zoo.animal.feeding;
+}
+```
+
+2. Os módulos consumidores precisam declarar que dependem dele:
+
+```java
+// care/module-info.java
+module zoo.animal.care {
+    requires zoo.animal.feeding;
+    exports zoo.animal.care.medical;
+}
+
+// talks/module-info.java
+module zoo.animal.talks {
+    requires zoo.animal.feeding;
+    requires zoo.animal.care;
+    exports zoo.animal.talks.content;
+    exports zoo.animal.talks.media;
+    exports zoo.animal.talks.schedule;
+}
+
+// staff/module-info.java
+module zoo.staff {
+    requires zoo.animal.feeding;
+    requires zoo.animal.care;
+    requires zoo.animal.talks;
+}
+```
+
+### Classes dos módulos
+
+Depois de criar as dependencias dentro dos módulos, vamos criar as classes de cada módulo
+
+#### zoo.animal.care
+
+<img width="831" height="447" alt="care" src="https://github.com/user-attachments/assets/69e51291-cbf6-4f41-849d-9aadf6ef7dda" />
+
+
+```java
+// HippoBirthday.java
+package zoo.animal.care.details;
+import zoo.animal.feeding.*;
+public class HippoBirthday {
+     private Task task;
+} 
+```
+
+```java
+// Diet.java
+package zoo.animal.care.medical;
+public class Diet { }
+```
+
+```java
+module zoo.animal.care {
+exports zoo.animal.care.medical;
+requires zoo.animal.feeding;
+}
+```
+
+#### zoo.animal.talks
+<img width="838" height="466" alt="tasks" src="https://github.com/user-attachments/assets/e48f017d-2bef-4f8e-99f7-7ffa02fdea45" />
+
+
+
+```java
+// ElephantScript.java
+package zoo.animal.talks.content;
+public class ElephantScript { }
+```
+```java
+// SeaLionScript.java
+package zoo.animal.talks.content;
+public class SeaLionScript { }
+```
+```java
+// Announcement.java
+package zoo.animal.talks.media;
+public class Announcement {
+    public static void main(String[] args) {
+        System.out.println("We will be having talks");
+   } 
+}
+```
+
+```java
+// Signage.java
+package zoo.animal.talks.media;
+public class Signage { }
+```
+```java
+// Weekday.java
+package zoo.animal.talks.schedule;
+public class Weekday { }
+```
+```java
+// Weekend.java
+package zoo.animal.talks.schedule;
+public class Weekend {}
+```
+
+- module-info.java
+```java
+module zoo.animal.talks {
+exports zoo.animal.talks.content;
+exports zoo.animal.talks.media;
+exports zoo.animal.talks.schedule;
+
+requires zoo.animal.feeding;
+requires zoo.animal.care;
+}
+```
+
+
+
 ## Mergulhando na Declaração do Módulo
 
 * 📦 Diretivas comuns
