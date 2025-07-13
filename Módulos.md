@@ -344,6 +344,116 @@ serviceLocatorModule/ .
 
 ```
 
+3. Invoncando um Consumer
+
+```java
+
+// Tourist.java
+package zoo.visitor;
+
+import java.util.*;
+import zoo.tours.api.*;
+import zoo.tours.reservations.*;
+
+public class Tourist {
+
+    public static void main(String[] args) {
+
+    Tour tour = TourFinder.findSingleTour();
+    System.out.println("Single tour: " + tour);
+    List<Tour> tours = TourFinder.findAllTours();
+    System.out.println("# tours: " + tours.size());
+
+  }
+}
+
+```
+
+```java
+
+// module-info.java
+module zoo.visitor {
+   requires zoo.tours.api;
+   requires zoo.tours.reservations;
+}
+
+```
+
+- Compilando
+
+```bash
+
+javac -p mods -d consumerModule
+consumerModule/zoo/visitor/*.java consumerModule/
+module-info.java
+
+jar -cvf mods/zoo.visitor.jar -C consumerModule/ .
+
+java -p mods -m zoo.visitor/zoo.visitor.Tourist
+
+```
+
+4. Adicionando um Provedor de Serviços
+
+```java
+
+// TourImpl.java
+package zoo.tours.agency;
+
+import zoo.tours.api.*;
+
+public class TourImpl implements Tour {
+
+     public String name() {
+
+         return "Behind the Scenes";
+
+}
+
+public int length() {
+
+       return 120;
+
+}
+
+public Souvenir getSouvenir() {
+
+      return new Souvenir("stuffed animal");
+
+    }
+}
+
+```
+
+```java
+
+// module-info.java
+module zoo.tours.agency {
+     requires zoo.tours.api;
+     provides zoo.tours.api.Tour with
+     zoo.tours.agency.TourImpl;
+}
+
+```
+
+- Compilando, empacotando e executando
+
+```bash
+
+javac -p mods -d serviceProviderModule
+serviceProviderModule/zoo/tours/agency/*.java
+serviceProviderModule/module-info.java
+
+jar -cvf mods/zoo.tours.agency.jar -C
+serviceProviderModule/ .
+
+java -p mods -m zoo.visitor/zoo.visitor.Tourist
+
+```
+
+
+
+
 
 ## Descobrindo Módulos
 
