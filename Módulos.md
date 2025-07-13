@@ -224,98 +224,126 @@ provides ... with | Informa que o módulo oferece uma implementação para um se
 
 ## Criando um serviço
 
-* 🔍 O que é um serviço em Java?
+um serviço em Java (especialmente dentro de um sistema modular como o Java Platform Module System) representa uma abstração funcional composta por três elementos principais:
 
-Um serviço é uma interface (ou classe abstrata) cujo comportamento é implementado por uma ou mais implementações, normalmente descobertas em tempo de execução via o Service Loader (java.util.ServiceLoader).
+### 🧱 Componentes de um serviço
 
-* 📦 Estrutura do projeto modular
-```
-src/
-├── com.kleber.service/
-│   ├── module-info.java
-│   └── com/kleber/service/MyService.java
-├── com.kleber.provider/
-│   ├── module-info.java
-│   └── com/kleber/impl/MyServiceImpl.java
-└── com.kleber.consumer/
-    ├── module-info.java
-    └── com/kleber/consumer/Main.java
-```
-* 1️⃣ Estrutura geral
+| Elemento | Função
+| -- | --
+| Interface | Define o contrato — os métodos que o serviço oferece
+| Classes referenciadas | Tipos auxiliares usados pela interface (como modelos, exceções, etc.)
+| Mecanismo de descoberta | Permite localizar implementações da interface (via ServiceLoader)
 
-Interface do serviço
+- ⚠️ As implementações concretas da interface não fazem parte do serviço em si — elas são externas e podem ser carregadas dinamicamente.
+
+### Exemplo pratico
+
+Vamos criar uma aplicação de turismo com quatro módulos. Dois deles compõem o serviço:
+
+- zoo.tours.api → contém a interface do serviço
+- zoo.tours.reservations → contém a lógica de descoberta das implementações
+
+Esses dois módulos juntos formam o serviço, pois definem o que ele oferece e como encontrá-lo — mas não incluem as implementações que realmente executam o serviço.
+
+<img width="906" height="407" alt="foto 2" src="https://github.com/user-attachments/assets/c421b1fc-f4e2-47df-9ef4-da469f15e5d4" />
+
+#### Passo a passo
+
+1. Declarando a interface do provedor de serviços
 
 ```java
-// arquivo: src/com.kleber.service/MyService.java
-package com.kleber.service;
+// Souvenir.java
+package zoo.tours.api;
+public record Souvenir(String description) { }
 
-public interface MyService {
-    void execute();
+```
+
+```java
+// Tour.java
+package zoo.tours.api;
+public interface Tour {
+   String name();
+   int length();
+   Souvenir getSouvenir();
 }
 ```
 
-Implementação do serviço
+```java
+// module-info.java
+module zoo.tours.api {
+    exports zoo.tours.api;
+}
+```
+
+- Compilando os arquivos acima:
+
+```bash
+
+javac -d serviceProviderInterfaceModule
+serviceProviderInterfaceModule/zoo/tours/api/*.java
+serviceProviderInterfaceModule/module-info.java
+
+jar -cvf mods/zoo.tours.api.jar -C
+serviceProviderInterfaceModule/ .
+
+```
+2. Criando um Service Locator
 
 ```java
-// arquivo: src/com.kleber.impl/MyServiceImpl.java
-package com.kleber.impl;
 
-import com.kleber.service.MyService;
+// TourFinder.java
+package zoo.tours.reservations;
 
-public class MyServiceImpl implements MyService {
-    public void execute() {
-        System.out.println("Serviço executado!");
+import java.util.*;
+import zoo.tours.api.*;
+
+public class TourFinder {
+public static Tour findSingleTour() {
+     ServiceLoader<Tour> loader =
+     ServiceLoader.load(Tour.class);
+     for (Tour tour : loader)
+         return tour;
+     return null;
+}
+
+public static List<Tour> findAllTours() {
+       List<Tour> tours = new ArrayList<>();
+       ServiceLoader<Tour> loader =
+       ServiceLoader.load(Tour.class);
+
+       for (Tour tour : loader)
+          tours.add(tour);
+       return tours;
     }
+  }
 }
 
 ```
-
-* 2️⃣ Arquivo module-info.java
-
-Para o módulo que consome o serviço:
 
 ```java
-module com.kleber.consumer {
-    requires com.kleber.service;
-    uses com.kleber.service.MyService;
+
+// module-info.java
+module zoo.tours.reservations {
+     exports zoo.tours.reservations;
+     requires zoo.tours.api;
+     uses zoo.tours.api.Tour;
 }
 
 ```
 
-Para o módulo que fornece o serviço:
+- Compilando:
 
-```java
-module com.kleber.provider {
-    requires com.kleber.service;
-    provides com.kleber.service.MyService with com.kleber.impl.MyServiceImpl;
-}
+```bash
+
+javac -p mods -d serviceLocatorModule
+serviceLocatorModule/zoo/tours/reservations/*.java
+serviceLocatorModule/module-info.java
+
+jar -cvf mods/zoo.tours.reservations.jar -C
+serviceLocatorModule/ .
+
 ```
 
-Para o módulo que declara a interface do serviço:
-
-```java
-module com.kleber.service {
-    exports com.kleber.service;
-}
-```
-
-* 3️⃣ Carregando o serviço com ServiceLoader
-
-```java
-package com.kleber.consumer;
-
-import com.kleber.service.MyService;
-import java.util.ServiceLoader;
-
-public class Main {
-    public static void main(String[] args) {
-        ServiceLoader<MyService> loader = ServiceLoader.load(MyService.class);
-        for (MyService service : loader) {
-            service.execute();
-        }
-    }
-}
-```
 
 ## Descobrindo Módulos
 
