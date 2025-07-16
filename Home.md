@@ -37,12 +37,6 @@ _(Novos tópicos serão adicionados conforme o avanço dos estudos!)_
 
 ---
 
-## ✍️ Autor
-
-Kleber Vales  
-Desenvolvedor Java | Spring Framework | DevOps & Cloud | Métodologias Ágeis | Git & GitHub |
-
----
 
 ## 📌 Dica
 
