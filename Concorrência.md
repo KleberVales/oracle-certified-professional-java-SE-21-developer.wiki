@@ -1,3 +1,10 @@
+## Concorrência
+
+| Conceito | Definição | Objetivo principal
+| -- | -- | --
+| Concorrência | Tarefas que disputam recursos e são intercaladas no tempo | Gerenciar múltiplas tarefas
+Paralelismo | Tarefas que executam ao mesmo tempo, em núcleos diferentes | Acelerar o processamento
+
 ## Introdução a Thread
 
 * Uma thread é a menor unidade de execução que pode ser escalonada pelo sistema operacional.
@@ -72,15 +79,28 @@ System.out.println("end");
 
 #### 🔧 Resumo Principais Métodos do ExecutorService
 
-Método | Quando usar | O que retorna
--- | -- | --
-execute(Runnable task) | Quando você quer executar uma tarefa sem retorno | Nada (void)
-submit(Runnable task) | Quando deseja executar uma tarefa e acompanhar seu estado | Future<?> (pode verificar conclusão)
-submit(Callable<T> task) | Quando a tarefa retorna um resultado ou pode lançar exceção | Future<T> com o resultado
-invokeAll(Collection<Callable<T>>) | Executa várias tarefas e espera todas terminarem | List<Future<T>> com os resultados
-invokeAny(Collection<Callable<T>>) | Executa várias tarefas e retorna o resultado da primeira que terminar com sucesso | T (o valor retornado por uma das tarefas)
+| Método | Quando usar | O que retorna
+| -- | -- | --
+| execute(Runnable task) | Quando você quer executar uma tarefa sem retorno | Nada (void)
+| submit(Runnable task) | Quando deseja executar uma tarefa e acompanhar seu estado | Future<?> (pode verificar conclusão)
+| submit(Callable<T> task) | Quando a tarefa retorna um resultado ou pode lançar exceção | Future<T> com o resultado
+| invokeAll(Collection<Callable<T>>) | Executa várias tarefas e espera todas terminarem | List<Future<T>> com os resultados
+| invokeAny(Collection<Callable<T>>) | Executa várias tarefas e retorna o resultado da primeira que terminar com sucesso | T (o valor retornado por uma das tarefas)
 
 ## Escrevendo código thread-safe
+
+### 🔐 O que é thread-safety?
+- É a capacidade de um objeto funcionar corretamente mesmo quando acessado por múltiplas threads simultaneamente.
+
+### Tecnicar para proteção de dados
+
+#### Classes Atomicas
+#### Blocos sincronizados
+#### Lock framework
+#### Cyclic barriers
+
 ## Usando coleções simultâneas
+
 ## Identificando problemas de encadeamento
+
 ## Trabalhando com fluxos paralelos
