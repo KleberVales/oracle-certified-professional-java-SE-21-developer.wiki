@@ -23,9 +23,6 @@ Aqui você encontrará resumos organizados por tópicos, com exemplos práticos 
 - [Concorrência](./Concorrência)
 - [Entrada e Saída de Dados](./Entrada-e-Saída-de-Dados)
 
-
-_(Novos tópicos serão adicionados conforme o avanço dos estudos!)_
-
 ---
 
 ## 🛠 Tecnologias e Materiais de Apoio
