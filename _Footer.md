@@ -4,4 +4,4 @@
 Java + Spring Boot | Cloud & DevOps | Git & GitHub | Scrum | JUnit | Hibernate  
 
 Bacharel em Ciência da Computação  
-MBA em Desenvolvimento de Software
+MBA em Desenvolvimento de Software Web
