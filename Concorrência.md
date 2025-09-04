@@ -1,11 +1,11 @@
-## Concorrência
+# Concorrência
 
 | Conceito | Definição | Objetivo principal
 | -- | -- | --
 | Concorrência | Tarefas que disputam recursos e são intercaladas no tempo | Gerenciar múltiplas tarefas
 Paralelismo | Tarefas que executam ao mesmo tempo, em núcleos diferentes | Acelerar o processamento
 
-## Introdução a Thread
+## Introducing Threads
 
 * Uma thread é a menor unidade de execução que pode ser escalonada pelo sistema operacional.
 * Um processo é um grupo de threads associadas que são executadas no mesmo ambiente compartilhado.
@@ -48,7 +48,7 @@ Como a troca de contexto tem um custo devido à perda de tempo e à necessidade 
 
 ![Estados](https://github.com/user-attachments/assets/a914a691-e031-4290-8445-fd20e6949049)
 
-## Criando uma Thread com a API de Concorrência
+## Creating Threads with the Concurrency API
 
 * O Java inclui o pacote java.util.concurrent, que chamamos de API de Concorrência, para lidar com o complexo trabalho de gerenciamento de threads para você. 
 * A API de Concorrência inclui a interface ExecutorService, que define serviços que criam e gerenciam threads. 
@@ -87,7 +87,7 @@ System.out.println("end");
 | invokeAll(Collection<Callable<T>>) | Executa várias tarefas e espera todas terminarem | List<Future<T>> com os resultados
 | invokeAny(Collection<Callable<T>>) | Executa várias tarefas e retorna o resultado da primeira que terminar com sucesso | T (o valor retornado por uma das tarefas)
 
-## Escrevendo código thread-safe
+## Writing Thread-Safe Code
 
 ### 🔐 O que é thread-safety?
 - É a capacidade de um objeto funcionar corretamente mesmo quando acessado por múltiplas threads simultaneamente.
@@ -99,8 +99,8 @@ System.out.println("end");
 #### Lock framework
 #### Cyclic barriers
 
-## Usando coleções simultâneas
+## Using Concurrent Collections
 
-## Identificando problemas de encadeamento
+## Identifying Threading Problems
 
-## Trabalhando com fluxos paralelos
+## Working with Parallel Streams
