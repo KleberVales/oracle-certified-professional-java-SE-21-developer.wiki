@@ -1,13 +1,11 @@
-# Chapter 9: Coleções e Genéricos
+# Collection APIs
 
-## Collection APIs
-
-### 🌱 Hierarquia simplificada:
+## 🌱 Hierarquia simplificada:
 
 ```text
 Iterable<E>  ←  Collection<E>  ←  List<E> / Set<E> / Queue<E> etc.
 ```
-#### Iterable
+### Iterable
 
 Método | Descrição
 --     |    --
@@ -15,7 +13,7 @@ Iterator<E> iterator() | Retorna um Iterator para percorrer a coleção.
 void forEach(Consumer<? super E> action) | Executa uma ação para cada elemento da coleção.
 Spliterator<E> spliterator() | Retorna um Spliterator (usado para paralelismo e streams).
 
-#### Collection
+### Collection
 
 Método | Descrição
 --     |   --
@@ -37,7 +35,7 @@ boolean removeIf(Predicate<? super E> filter) | Remove os elementos que satisfaz
 Stream<E> stream() | Retorna um Stream sequencial.
 Stream<E> parallelStream() | Retorna um Stream paralelo.
 
-#### List
+### List
 
 Método | Descrição
 --     |   --
@@ -51,7 +49,7 @@ List<E> subList(int fromIndex, int toIndex) | Retorna uma parte da lista entre o
 ListIterator<E> listIterator() | Retorna um ListIterator bidirecional da lista.
 ListIterator<E> listIterator(int index) | Retorna um ListIterator começando em uma posição específica.
 
-#### Queue
+### Queue
 
 Método | Tipo de retorno | Lança exceção? | Descrição
 -- | -- | -- | --
@@ -62,14 +60,14 @@ poll() | E | ❌ não | Remove e retorna o primeiro elemento, ou null se a fila 
 element() | E | ✅ sim | Retorna o primeiro elemento sem removê-lo.
 peek() | E | ❌ não | Retorna o primeiro elemento sem remover, ou null se a fila estiver vazia.
 
-#### Deque
+### Deque
 Vamos ver agora os métodos adicionados pela interface Deque, que é uma extensão da interface Queue e representa uma fila dupla, ou seja, uma estrutura onde você pode inserir e remover elementos tanto do início quanto do fim.
 
-#### Map
+### Map
 Vamos agora ver os métodos adicionados pela interface Map<K, V>, que é diferente das interfaces Collection, List, Set, Queue e Deque, pois ela não herda de Collection, já que ela trabalha com pares chave-valor (key-value) em vez de elementos individuais.
 
 
-## Ordenação de dados
+# Ordenação de dados
 Java oferece duas formas principais de ordenar objetos:
 
 Interface | Para quê serve? | Quem define a ordem?
@@ -77,7 +75,7 @@ Interface | Para quê serve? | Quem define a ordem?
 Comparable<T> | Ordem natural | O próprio objeto define como se compara com outro
 Comparator<T> | Ordem personalizada | Um objeto externo define como dois objetos são comparados
 
-### 🌳 TreeSet e TreeMap
+## 🌳 TreeSet e TreeMap
 Essas estruturas mantêm os elementos ordenados automaticamente:
 
 * TreeSet: armazena elementos únicos em ordem
@@ -88,7 +86,7 @@ Ambas usam:
 * A ordem natural (Comparable)
 * Ou uma ordem personalizada (Comparator passado no construtor)
 
-## Sequenced Collections
+# Sequenced Collections
 A partir do Java 21, foram introduzidas três novas interfaces na API de Collections:
 
 * SequencedCollection
@@ -97,7 +95,7 @@ A partir do Java 21, foram introduzidas três novas interfaces na API de Collect
 
 Essas interfaces fazem parte da iniciativa de melhorar o controle da ordem dos elementos dentro das coleções.
 
-### 📌 O que são Sequenced Collections?
+## 📌 O que são Sequenced Collections?
 Uma coleção sequenciada é aquela onde a ordem de encontro (encounter order) dos elementos está bem definida e pode ser reproduzida de forma consistente.
 
 Isso quer dizer:
@@ -112,10 +110,10 @@ SequencedCollection | Interface base para listas com ordem definida. Estende Col
 SequencedSet | Estende Set e SequencedCollection. Garante unicidade e ordem.
 SequencedMap | Estende Map. Permite iteração ordenada das entradas (chave → valor).
 
-## Working with Generics
+# Working with Generics
 Generics permitem que você escreva código reutilizável e seguro em tempo de compilação, usando tipos como parâmetros. Isso evita ClassCastException e elimina a necessidade de castings manuais.
 
-### 🧱 Criando uma classe genérica
+## 🧱 Criando uma classe genérica
 
 ```java
 public class Caixa<T> {
