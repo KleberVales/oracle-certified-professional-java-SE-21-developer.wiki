@@ -1,41 +1,11 @@
-# 📘 Certificação Java - Estudo por Tópicos
+# 📘 Java OCP 21 Study Wiki
 
-Bem-vindo à Wiki de estudos para a certificação **Oracle Java Programmer**!
+Bem-vindo à minha Wiki de estudos para a certificação OCP Java 21.
+Os conteúdos estão organizados em blocos para facilitar a navegação e o aprendizado.
 
-Aqui você encontrará resumos organizados por tópicos, com exemplos práticos e explicações objetivas para facilitar seu aprendizado.
+## Fundamentos da Linguagem
 
----
-
-## 📂 Tópicos Disponíveis
-
-- [Fundamentos do Java](./Fundamentos-do-Java)
-- [Operadores](./Operadores)
-- [Estrutura de decisão](./Estrutura-de-decisão)
-- [APIs básicas](./APIs-básicas)
-- [Métodos](./)
-- [Modelagem de Classe](./)
-- [Além das Classes](./)
-- [Lambda e Interface funcional](./)
-- [Coleções e Genéricos](./Coleções-e-Genéricos)
-- [Streams](./Streams)
-- [Exceções e Localização](./Exceções-e-Localização)
-- [Módulos](./Módulos)
-- [Concorrência](./Concorrência)
-- [Entrada e Saída de Dados](./Entrada-e-Saída-de-Dados)
-
----
-
-## 🛠 Tecnologias e Materiais de Apoio
-
-- Java 21
-- Livro OCP 21 (Oracle Certified Professional Java SE 21 Developer)
-- IDE: IntelliJ IDEA / VS Code
-- Exercícios próprios e código comentado
-
----
-
-
-## 📌 Dica
-
-Use o menu lateral da Wiki para navegar rapidamente entre os tópicos!
-
+### Fundamentos do Java
+### Operadores
+### Estrutura de Decisão
+### Métodos
