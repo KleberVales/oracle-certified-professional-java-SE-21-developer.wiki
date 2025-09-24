@@ -6,7 +6,7 @@ Os conteúdos estão organizados em blocos para facilitar a navegação e o apre
 ---
 
 ## 🔹 Fundamentos da Linguagem  
-- [Fundamentos do Java](./Fundamentos-do-Java)  
+- [Fundamentos do Java](./01.-Fundamentos-do-Java)  
 - [Operadores](./Operadores)  
 - [Estrutura de Decisão](./Estrutura-de-Decisao)  
 - [Métodos](./Metodos)  
