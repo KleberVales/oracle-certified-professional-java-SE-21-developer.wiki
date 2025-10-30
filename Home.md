@@ -1,20 +1,20 @@
 ## 🔹 Language Fundamentals  
 - [Java Fundamentals](./01.-Java-Fundamentals)  
 - [Operators](./02.-Operators)  
-- [Decision Structures](./Estrutura-de-Decisao)  
-- [Methods](./Metodos)  
+- [Decision Structures](./03.-Making-Decisions)  
+- [Methods](./05.-Methods)  
 
 ---
 
 ## 🔹 Object-Oriented Programming  
-- [Class Modeling](./Modelagem-de-Classe)  
-- [Beyond Classes](./Alem-das-Classes)  
-- [Lambda and Functional Interfaces](./Lambda-e-Interface-Funcional)  
+- [Class Modeling](./06.-Class-Design)  
+- [Beyond Classes](./07.-Beyond-Classes)  
+- [Lambda and Functional Interfaces](./08.-Lambdas-and-Functional-Interfaces)  
 
 ---
 
 ## 🔹 Java Core APIs  
-- [Basic APIs](./APIs-basicas)  
+- [Basic APIs](./04.-Core-APIs)  
 - [Collections and Generics](./Colecoes-e-Genericos)  
 - [Streams](./Streams)  
 - [Exceptions and Localization](./Excecoes-e-Localizacao)  
