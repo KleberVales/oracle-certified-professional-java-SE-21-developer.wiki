@@ -15,16 +15,16 @@
 
 ## 🔹 Java Core APIs  
 - [Basic APIs](./04.-Core-APIs)  
-- [Collections and Generics](./Colecoes-e-Genericos)  
-- [Streams](./Streams)  
-- [Exceptions and Localization](./Excecoes-e-Localizacao)  
+- [Collections and Generics](./09.-Collections-and-Generics)  
+- [Streams](./10.-Streams)  
+- [Exceptions and Localization](./11.-Exceptions-and-Localization)  
 
 ---
 
 ## 🔹 Advanced Topics  
-- [Modules](./Modulos)  
-- [Concurrency](./Concorrencia)  
-- [Input and Output](./Entrada-e-Saida-de-Dados)  
+- [Modules](./12.-Modules)  
+- [Concurrency](./13.-Concurrency)  
+- [Input and Output](./14.-I-O)  
 
 ---
 
