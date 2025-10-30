@@ -1,6 +1,6 @@
 ## 🔹 Language Fundamentals  
 - [Java Fundamentals](./01.-Java-Fundamentals)  
-- [Operators](./Operadores)  
+- [Operators](./02.-Operadores)  
 - [Decision Structures](./Estrutura-de-Decisao)  
 - [Methods](./Metodos)  
 
