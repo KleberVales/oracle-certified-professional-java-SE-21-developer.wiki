@@ -1,38 +1,31 @@
-# 📘 Java OCP 21 Study Wiki  
-
-Bem-vindo à minha Wiki de estudos para a **certificação OCP Java 21**.  
-Os conteúdos estão organizados em blocos para facilitar a navegação e o aprendizado.  
-
----
-
-## 🔹 Fundamentos da Linguagem  
-- [Fundamentos do Java](./01.-Fundamentos-do-Java)  
-- [Operadores](./Operadores)  
-- [Estrutura de Decisão](./Estrutura-de-Decisao)  
-- [Métodos](./Metodos)  
+## 🔹 Language Fundamentals  
+- [Java Fundamentals](./01.-Fundamentos-do-Java)  
+- [Operators](./Operadores)  
+- [Decision Structures](./Estrutura-de-Decisao)  
+- [Methods](./Metodos)  
 
 ---
 
-## 🔹 Programação Orientada a Objetos  
-- [Modelagem de Classe](./Modelagem-de-Classe)  
-- [Além das Classes](./Alem-das-Classes)  
-- [Lambda e Interface Funcional](./Lambda-e-Interface-Funcional)  
+## 🔹 Object-Oriented Programming  
+- [Class Modeling](./Modelagem-de-Classe)  
+- [Beyond Classes](./Alem-das-Classes)  
+- [Lambda and Functional Interfaces](./Lambda-e-Interface-Funcional)  
 
 ---
 
-## 🔹 APIs do Java Core  
-- [APIs Básicas](./APIs-basicas)  
-- [Coleções e Genéricos](./Colecoes-e-Genericos)  
+## 🔹 Java Core APIs  
+- [Basic APIs](./APIs-basicas)  
+- [Collections and Generics](./Colecoes-e-Genericos)  
 - [Streams](./Streams)  
-- [Exceções e Localização](./Excecoes-e-Localizacao)  
+- [Exceptions and Localization](./Excecoes-e-Localizacao)  
 
 ---
 
-## 🔹 Tópicos Avançados  
-- [Módulos](./Modulos)  
-- [Concorrência](./Concorrencia)  
-- [Entrada e Saída de Dados](./Entrada-e-Saida-de-Dados)  
+## 🔹 Advanced Topics  
+- [Modules](./Modulos)  
+- [Concurrency](./Concorrencia)  
+- [Input and Output](./Entrada-e-Saida-de-Dados)  
 
 ---
 
-⚡ **Objetivo**: estruturar os estudos com clareza, separando desde os conceitos básicos até os temas mais avançados cobrados no **Oracle Certified Professional: Java SE 21 Developer**.  
+⚡ **Goal**: structure your studies clearly, covering everything from the basic concepts to the most advanced topics required for the **Oracle Certified Professional: Java SE 21 Developer** exam.  
