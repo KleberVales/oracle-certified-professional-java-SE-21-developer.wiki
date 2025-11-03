@@ -1,5 +1,5 @@
 ## 🔹 Language Fundamentals  
-- [Building-Blocks](./01.-Building-Blocks)  
+- [Building Blocks](./01.-Building-Blocks)  
 - [Operators](./02.-Operators)  
 - [Decision Structures](./03.-Making-Decisions)  
 - [Methods](./05.-Methods)  
